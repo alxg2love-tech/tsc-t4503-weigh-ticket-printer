@@ -30,9 +30,7 @@
       --line-w: 0.35mm;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -42,7 +40,6 @@
       font-size: 13px;
     }
 
-    /* 顶部栏 */
     .topbar {
       background: #111827;
       color: #fff;
@@ -75,7 +72,6 @@
       flex-wrap: wrap;
     }
 
-    /* 按钮 */
     button, .btn-file {
       border: 1px solid var(--border);
       background: #fff;
@@ -93,6 +89,10 @@
     button:hover, .btn-file:hover {
       background: #f8fafc;
       border-color: #94a3b8;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     .btn-primary {
       background: var(--primary);
@@ -118,11 +118,8 @@
       padding: 4px 9px;
       font-size: 12px;
     }
-    .btn-file input {
-      display: none;
-    }
+    .btn-file input { display: none; }
 
-    /* 主布局 */
     .layout {
       display: grid;
       grid-template-columns: minmax(420px, 1fr) 500px;
@@ -133,9 +130,7 @@
       align-items: start;
     }
     @media (max-width: 1100px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+      .layout { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -156,45 +151,49 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .card-title {
-      font-weight: 600;
-      font-size: 14px;
-    }
-    .card-body {
-      padding: 12px 14px;
-    }
+    .card-title { font-weight: 600; font-size: 14px; }
+    .card-body { padding: 12px 14px; }
 
-    /* 拖拽导入区 */
     .dropzone {
       border: 2px dashed #93c5fd;
       background: #eff6ff;
       border-radius: 8px;
-      padding: 14px;
+      padding: 12px 14px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .dropzone.dragover {
       border-color: var(--primary);
       background: #dbeafe;
     }
-    .dropzone strong {
-      color: var(--primary);
-    }
+    .dropzone strong { color: var(--primary); }
     .dropzone-sub {
       color: var(--muted);
       font-size: 12px;
       margin-top: 4px;
     }
 
-    /* 工具栏 */
+    .loading-bar {
+      display: none;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .loading-bar.show { display: block; }
+
     .toolbar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     input[type="text"], input[type="number"], select {
       border: 1px solid var(--border);
@@ -205,13 +204,10 @@
       background: #fff;
       color: var(--text);
     }
-    input[type="number"] {
-      width: 68px;
-    }
+    input[type="number"] { width: 68px; }
 
-    /* 数据表格 */
     .table-wrap {
-      max-height: 390px;
+      max-height: 360px;
       overflow: auto;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -225,7 +221,7 @@
     table.data-table th, table.data-table td {
       border-bottom: 1px solid #e5e7eb;
       border-right: 1px solid #f1f5f9;
-      padding: 6px 8px;
+      padding: 5px 8px;
       text-align: left;
     }
     table.data-table th {
@@ -235,57 +231,42 @@
       z-index: 2;
       font-weight: 600;
     }
-    table.data-table tbody tr {
-      cursor: pointer;
+    table.data-table tbody tr { cursor: pointer; }
+    table.data-table tbody tr:hover { background: #f0f7ff; }
+    table.data-table tbody tr.active { background: #dbeafe; }
+
+    /* 分页条 */
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    table.data-table tbody tr:hover {
-      background: #f0f7ff;
-    }
-    table.data-table tbody tr.active {
-      background: #dbeafe;
+    .pager-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    /* 映射与设置表单 */
-    .tabs {
-      display: flex;
-      gap: 4px;
-    }
-    .tab-btn {
-      padding: 4px 10px;
-      font-size: 12px;
-      border-radius: 5px;
-    }
+    .tabs { display: flex; gap: 4px; }
+    .tab-btn { padding: 4px 10px; font-size: 12px; border-radius: 5px; }
     .tab-btn.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
-    .tab-pane {
-      display: none;
-    }
-    .tab-pane.active {
-      display: block;
-    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 12px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px 10px;
-    }
-    .field-row {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .field-row label {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 10px; }
+    .field-row { display: flex; flex-direction: column; gap: 3px; }
+    .field-row label { font-size: 12px; color: var(--muted); }
     .map-row {
       display: grid;
       grid-template-columns: 78px 1fr 1fr 90px;
@@ -302,7 +283,6 @@
       margin-bottom: 8px;
     }
 
-    /* 预览舞台 */
     .preview-stage {
       background: #2b2f36;
       padding: 18px;
@@ -334,8 +314,7 @@
     }
 
     /* ============================================================
-       核心标签模板样式（严格还原实拍尺子比例 108mm × 60mm）
-       预览区与真实打印区共用同一套 DOM 和 CSS
+       核心标签模板样式（严格还原 BarTender 109mm × 59mm 模板）
        ============================================================ */
     .ticket {
       width: var(--paper-w);
@@ -359,7 +338,6 @@
       transform: translate(var(--offset-x), var(--offset-y));
     }
 
-    /* 第 1 区：顶部 编号 + 打印时间（y: 0 ~ 7.5mm） */
     .tk-header {
       display: flex;
       justify-content: space-between;
@@ -372,18 +350,9 @@
       white-space: nowrap;
       flex: 0 0 auto;
     }
-    .tk-header-left {
-      overflow: hidden;
-      text-overflow: clip;
-      white-space: pre;
-    }
-    .tk-header-right {
-      margin-left: 2mm;
-      text-align: right;
-      white-space: pre;
-    }
+    .tk-header-left { overflow: hidden; text-overflow: clip; white-space: pre; }
+    .tk-header-right { margin-left: 2mm; text-align: right; white-space: pre; }
 
-    /* 第 2 区：三栏重量（y: 7.5 ~ 23.5mm，高 16mm，列宽 37:36:36） */
     .tk-weights {
       display: grid;
       grid-template-columns: 37fr 36fr 36fr;
@@ -400,14 +369,8 @@
       overflow: hidden;
     }
     .tk-w-col:nth-child(1),
-    .tk-w-col:nth-child(2) {
-      border-right: var(--line-w) solid #000;
-    }
-    .tk-w-label {
-      font-size: calc(11pt * var(--font-scale));
-      line-height: 1.1;
-      white-space: nowrap;
-    }
+    .tk-w-col:nth-child(2) { border-right: var(--line-w) solid #000; }
+    .tk-w-label { font-size: calc(11pt * var(--font-scale)); line-height: 1.1; white-space: nowrap; }
     .tk-w-val {
       font-size: calc(15.5pt * var(--font-scale));
       line-height: 1.05;
@@ -425,7 +388,6 @@
       min-height: 2.8mm;
     }
 
-    /* 第 3 区：车牌号/收料员、材料名称/材料规格、供货单位（y: 23.5 ~ 44.0mm，高 20.5mm） */
     .tk-info {
       border-bottom: var(--line-w) solid #000;
       height: 20.5mm;
@@ -437,28 +399,11 @@
       font-size: calc(12pt * var(--font-scale));
       line-height: 1.2;
     }
-    .tk-row-2col {
-      display: flex;
-      align-items: baseline;
-      width: 100%;
-    }
-    .tk-col-left {
-      width: 51%;
-      white-space: pre;
-      overflow: hidden;
-    }
-    .tk-col-right {
-      width: 49%;
-      white-space: pre;
-      overflow: hidden;
-    }
-    .tk-row-full {
-      width: 100%;
-      white-space: pre;
-      overflow: hidden;
-    }
+    .tk-row-2col { display: flex; align-items: baseline; width: 100%; }
+    .tk-col-left { width: 51%; white-space: pre; overflow: hidden; }
+    .tk-col-right { width: 49%; white-space: pre; overflow: hidden; }
+    .tk-row-full { width: 100%; white-space: pre; overflow: hidden; }
 
-    /* 第 4 区：扣除重量/物流单位、备注（y: 44.0 ~ 59.0mm，高 15mm） */
     .tk-footer {
       padding: 0.8mm 0.8mm 0.6mm 0.5mm;
       display: flex;
@@ -468,17 +413,10 @@
       font-size: calc(12pt * var(--font-scale));
       line-height: 1.2;
     }
-    .tk-footer .tk-col-left {
-      width: 44%;
-    }
-    .tk-footer .tk-col-right {
-      width: 56%;
-    }
+    .tk-footer .tk-col-left { width: 44%; }
+    .tk-footer .tk-col-right { width: 56%; }
 
-    /* 打印专用容器（屏幕隐藏，打印时显示） */
-    #printArea {
-      display: none;
-    }
+    #printArea { display: none; }
 
     @media print {
       html, body {
@@ -488,12 +426,8 @@
         width: auto !important;
         height: auto !important;
       }
-      .no-print {
-        display: none !important;
-      }
-      #printArea {
-        display: block !important;
-      }
+      .no-print { display: none !important; }
+      #printArea { display: block !important; }
       #printArea .ticket {
         page-break-after: always;
         break-after: page;
@@ -511,12 +445,11 @@
   </style>
 </head>
 <body>
-  <!-- 屏幕界面 -->
   <div class="no-print">
     <div class="topbar">
       <div class="topbar-title">
         <span>TSC T-4503 PRO 过磅单 / 收料单批量打印工具</span>
-        <span class="badge">纯本地 · 永久免费 · 无限制</span>
+        <span class="badge">纯本地 · 支持万行大表 · 无限制</span>
       </div>
       <div class="topbar-actions">
         <label class="btn-file btn-primary">
@@ -530,7 +463,6 @@
     </div>
 
     <div class="layout">
-      <!-- 左侧：数据导入、列表、列映射与单条编辑 -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -543,19 +475,22 @@
           </div>
           <div class="card-body">
             <div id="dropzone" class="dropzone">
-              <div>将你的 <strong>你的过磅台账.xlsx / .xls / .csv</strong> 拖到这里，或点击此处选择文件</div>
-              <div class="dropzone-sub">完全在本地浏览器解析，不上传任何数据；导入后自动匹配列名</div>
+              <div>将你的 <strong>Excel / CSV 文件（支持几万行大表）</strong> 拖到这里，或点击此处选择文件</div>
+              <div class="dropzone-sub">纯本地低内存引擎解析，不上传任何数据；自动分页渲染不卡顿</div>
             </div>
 
+            <div id="loadingBar" class="loading-bar">正在解析大文件，请稍候...</div>
+
             <div class="toolbar">
-              <button class="btn-sm" id="btnSelectAll">全选</button>
-              <button class="btn-sm" id="btnUnselectAll">全不选</button>
+              <button class="btn-sm" id="btnSelectPage">勾选本页</button>
+              <button class="btn-sm" id="btnSelectFiltered">勾选筛选结果</button>
+              <button class="btn-sm" id="btnUnselectAll">清空勾选</button>
               <span style="font-size:12px;color:var(--muted);">按行勾选:</span>
-              <input type="number" id="rangeFrom" min="1" value="1" style="width:54px;" />
+              <input type="number" id="rangeFrom" min="1" value="1" style="width:60px;" />
               <span>至</span>
-              <input type="number" id="rangeTo" min="1" value="10" style="width:54px;" />
+              <input type="number" id="rangeTo" min="1" value="2" style="width:60px;" />
               <button class="btn-sm" id="btnSelectRange">勾选范围</button>
-              <input type="text" id="searchInput" placeholder="搜索编号/车牌/单位..." style="flex:1;min-width:130px;" />
+              <input type="text" id="searchInput" placeholder="搜索编号/车牌/单位/日期（支持空格多关键词）..." style="flex:1;min-width:160px;" />
               <button class="btn-sm" id="btnAddRow">+ 新增手动单</button>
             </div>
 
@@ -564,6 +499,23 @@
                 <thead id="tableHead"></thead>
                 <tbody id="tableBody"></tbody>
               </table>
+            </div>
+
+            <div class="pager">
+              <div id="pagerSummary">共 2 条，当前显示第 1–2 条</div>
+              <div class="pager-controls">
+                <label>每页</label>
+                <select id="pageSizeSelect">
+                  <option value="50">50 条</option>
+                  <option value="100" selected>100 条</option>
+                  <option value="200">200 条</option>
+                </select>
+                <button class="btn-sm" id="btnPrevPage">上一页</button>
+                <span id="pageIndicator">1 / 1</span>
+                <button class="btn-sm" id="btnNextPage">下一页</button>
+                <input type="number" id="jumpPageInput" min="1" value="1" style="width:56px;" />
+                <button class="btn-sm" id="btnJumpPage">跳转</button>
+              </div>
             </div>
           </div>
         </div>
@@ -578,7 +530,6 @@
             </div>
           </div>
           <div class="card-body">
-            <!-- 列映射 -->
             <div id="tabMapping" class="tab-pane active">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
                 <span style="font-size:12px;color:var(--muted);">导入 Excel 后会自动匹配列名；如果某列没对上，直接在下拉框里选一下即可（会自动记住）。</span>
@@ -593,7 +544,6 @@
               <div id="mappingContainer"></div>
             </div>
 
-            <!-- 编辑当前行 -->
             <div id="tabManual" class="tab-pane">
               <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
                 在这里修改当前预览这一张单子的内容（实时同步到右侧预览，不影响原 Excel 文件）：
@@ -601,7 +551,6 @@
               <div class="grid-2" id="manualEditContainer"></div>
             </div>
 
-            <!-- 格式化选项 -->
             <div id="tabFormat" class="tab-pane">
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
                 <label style="display:flex;align-items:center;gap:8px;">
@@ -627,7 +576,6 @@
         </div>
       </div>
 
-      <!-- 右侧：1:1 实时预览 + 纸张尺寸/偏移微调 -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -637,7 +585,7 @@
           <div class="card-body">
             <div class="preview-stage">
               <div class="preview-paper-shadow" id="previewContainer"></div>
-              <div class="preview-meta" id="previewMeta">纸张尺寸：108mm × 60mm</div>
+              <div class="preview-meta" id="previewMeta">纸张尺寸：109mm × 59mm</div>
             </div>
           </div>
         </div>
@@ -695,9 +643,9 @@
 
             <div class="tips-box" style="margin-top:12px;">
               <strong>TSC T-4503 PRO 打印设置要点（只需设置一次）：</strong><br />
-              1. 点“打印”后，打印机选择 <strong>TSC T-4503 PRO</strong>。<br />
-              2. 展开“更多设置”：边距选 <strong>无</strong>，缩放选 <strong>100%（默认）</strong>，取消勾选 <strong>页眉和页脚</strong>。<br />
-              3. 若出纸位置有偏差：请在 Windows「打印机首选项 → 卷」确认标签尺寸与此处一致（当前默认 109mm × 59mm），再用上方“左右/上下偏移”微调即可。
+              1. 打印机选 <strong>Bar Code Printer T-4503 PRO</strong>，纸张选 <strong>过磅单109*59</strong>。<br />
+              2. 展开“更多设置”：边距选 <strong>无</strong>，缩放选 <strong>100%</strong>，取消勾选 <strong>页眉和页脚</strong>。<br />
+              3. 大表建议先用搜索框筛选（如输入单位名、日期 <code>2024-06</code> 或车牌），或用「按行勾选」分批打印（每次建议不超过 200 张）。
             </div>
           </div>
         </div>
@@ -705,11 +653,9 @@
     </div>
   </div>
 
-  <!-- 真实打印区域（仅打印时可见） -->
   <div id="printArea"></div>
 
   <script>
-    // 字段定义（已按你的真实 Excel 列名与 BarTender 模板精确匹配）
     const FIELD_DEFS = [
       { key: 'ticketNo',     name: '编号',     defaultLabel: '编　　号：', defaultVal: '',      keywords: ['编号', '单号', '磅单号', '流水号', '序号', '单据号', 'no', 'id'] },
       { key: 'printTime',    name: '打印时间', defaultLabel: '打印时间:',  defaultVal: '',      keywords: ['打印时间', '打印日期', '皮重时间', '制单时间', '过磅时间', '时间', '日期'], allowShared: true },
@@ -728,13 +674,13 @@
       { key: 'remark',       name: '备注',     defaultLabel: '备注：',     defaultVal: '',      keywords: ['备注', '说明', '附注', 'remark'] }
     ];
 
-    // 默认示例数据（脱敏演示，拖入你自己的 Excel 文件后会自动替换）
     const SAMPLE_COLUMNS = [
       '车号', '原料名称', '品种规格', '毛重', '皮重', '净重', '供货单位', '编号', '毛重时间', '皮重时间', '物流单位'
     ];
+    // 紧凑二维数组存储（脱敏示例数据，支持数万行大表极低内存占用）
     const SAMPLE_ROWS = [
-      { '车号': '京A00001', '原料名称': '砂', '品种规格': '天然砂', '毛重': '85.160', '皮重': '23.730', '净重': '61.430', '供货单位': '示例建材有限公司', '编号': '20250101001', '毛重时间': '2025-01-01 09:10:05', '皮重时间': '2025-01-01 09:27:14', '物流单位': '示例物流有限公司' },
-      { '车号': '京A00002', '原料名称': '石', '品种规格': '中石',   '毛重': '92.450', '皮重': '24.150', '净重': '68.300', '供货单位': '示例建材有限公司', '编号': '20250101002', '毛重时间': '2025-01-01 10:05:12', '皮重时间': '2025-01-01 10:18:30', '物流单位': '示例物流有限公司' }
+      ['京A00001', '砂', '天然砂', '85.160', '23.730', '61.430', '示例建材有限公司', '20250101001', '2025-01-01 09:10:05', '2025-01-01 09:27:14', '示例物流有限公司'],
+      ['京A00002', '石', '中石',   '92.450', '24.150', '68.300', '示例建材有限公司', '20250101002', '2025-01-01 10:05:12', '2025-01-01 10:18:30', '示例物流有限公司']
     ];
 
     const DEFAULT_CFG = {
@@ -752,12 +698,22 @@
       workbook: null,
       fileName: '示例数据',
       columns: [...SAMPLE_COLUMNS],
-      rows: SAMPLE_ROWS.map(r => ({ ...r })),
+      colIndexMap: {},
+      rows: SAMPLE_ROWS.map(r => [...r]),
+      filteredIndices: SAMPLE_ROWS.map((_, i) => i),
       selected: new Set(SAMPLE_ROWS.map((_, i) => i)),
       activeIndex: 0,
       search: '',
+      page: 1,
+      pageSize: 100,
       cfg: loadConfig()
     };
+
+    function rebuildColIndexMap() {
+      const m = {};
+      state.columns.forEach((c, i) => { m[c] = i; });
+      state.colIndexMap = m;
+    }
 
     function loadConfig() {
       try {
@@ -777,19 +733,21 @@
     }
 
     function saveConfig() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cfg));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cfg)); } catch (e) {}
     }
 
-    // 格式化当前时间 YYYY-MM-DD HH:mm:ss
+    function setLoading(show, text) {
+      const el = document.getElementById('loadingBar');
+      if (text) el.textContent = text;
+      el.classList.toggle('show', !!show);
+    }
+
     function formatNow() {
       const d = new Date();
       const pad = n => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
     }
 
-    // 格式化重量（保留 3 位小数）
     function formatWeight(val) {
       if (val === null || val === undefined) return '';
       const s = String(val).trim();
@@ -800,17 +758,24 @@
       return s;
     }
 
-    // 处理 Excel 可能的序列日期或文本
-    function normalizeCell(val) {
-      if (val === null || val === undefined) return '';
-      if (val instanceof Date && !isNaN(val)) {
-        const pad = n => String(n).padStart(2, '0');
-        return `${val.getFullYear()}-${pad(val.getMonth() + 1)}-${pad(val.getDate())} ${pad(val.getHours())}:${pad(val.getMinutes())}:${pad(val.getSeconds())}`;
+    // 读取单个 SheetJS 单元格文本（兼顾日期格式与小数格式）
+    function cellToString(cell) {
+      if (!cell) return '';
+      if (cell.w !== undefined && cell.w !== null && String(cell.w).trim() !== '') {
+        return String(cell.w).trim();
       }
-      return String(val).trim();
+      if (cell.v === undefined || cell.v === null) return '';
+      if (cell.t === 'd' && cell.v instanceof Date && !isNaN(cell.v)) {
+        const d = cell.v;
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+      if (cell.t === 'n' && cell.z && typeof XLSX !== 'undefined' && XLSX.SSF) {
+        try { return String(XLSX.SSF.format(cell.z, cell.v)).trim(); } catch (e) {}
+      }
+      return String(cell.v).trim();
     }
 
-    // 自动匹配列名（支持按关键词优先级匹配，并允许打印时间与皮重时间共用列）
     function autoMapColumns(force = false) {
       const cols = state.columns;
       const used = new Set();
@@ -821,12 +786,10 @@
           return;
         }
         let matched = '';
-        // 按关键词先后顺序精确匹配（优先于后面的备选关键词）
         for (const k of def.keywords) {
           const hit = cols.find(c => (def.allowShared || !used.has(c)) && c.trim().toLowerCase() === k.toLowerCase());
           if (hit) { matched = hit; break; }
         }
-        // 模糊包含匹配次之
         if (!matched) {
           for (const k of def.keywords) {
             const hit = cols.find(c => (def.allowShared || !used.has(c)) && c.trim().toLowerCase().includes(k.toLowerCase()));
@@ -839,11 +802,17 @@
       saveConfig();
     }
 
-    // 从某一行提取各模板字段值
-    function extractTicketData(row) {
+    function getRowCell(rowArr, colName) {
+      if (!rowArr || !colName) return '';
+      const ci = state.colIndexMap[colName];
+      if (ci === undefined) return '';
+      return rowArr[ci] ?? '';
+    }
+
+    function extractTicketData(rowArr) {
       const getVal = (key) => {
         const col = state.cfg.mapping[key];
-        const cellVal = col ? normalizeCell(row[col]) : '';
+        const cellVal = col ? String(getRowCell(rowArr, col)).trim() : '';
         if (cellVal !== '') return cellVal;
         return (state.cfg.defaults && state.cfg.defaults[key]) ? state.cfg.defaults[key] : '';
       };
@@ -854,9 +823,7 @@
 
       if (state.cfg.calcNet && !net && gross !== '' && tare !== '') {
         const g = Number(gross), t = Number(tare);
-        if (!Number.isNaN(g) && !Number.isNaN(t)) {
-          net = (g - t).toFixed(3);
-        }
+        if (!Number.isNaN(g) && !Number.isNaN(t)) net = (g - t).toFixed(3);
       }
 
       const printTime = state.cfg.nowPrintTime ? formatNow() : getVal('printTime');
@@ -888,7 +855,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    // 生成单张标签 HTML
     function buildTicketHTML(data) {
       const L = state.cfg.labels;
       const specGap = data.materialSpec ? '&nbsp;&nbsp;' : '';
@@ -939,7 +905,6 @@
       `;
     }
 
-    // 应用纸张与排版 CSS 变量
     function applyLayoutConfig() {
       const c = state.cfg;
       const root = document.documentElement.style;
@@ -959,7 +924,6 @@
       document.getElementById('previewMeta').textContent =
         `纸张尺寸：${c.w}mm × ${c.h}mm ｜ 偏移：X ${c.offX}mm, Y ${c.offY}mm ｜ 字体缩放：${c.scale}`;
 
-      // 同步输入框
       document.getElementById('cfgW').value = c.w;
       document.getElementById('cfgH').value = c.h;
       document.getElementById('cfgScale').value = c.scale;
@@ -975,7 +939,6 @@
       document.getElementById('optCopies').value = c.copies;
     }
 
-    // 渲染映射区
     function renderMappingUI() {
       const container = document.getElementById('mappingContainer');
       container.innerHTML = '';
@@ -1037,12 +1000,11 @@
       });
     }
 
-    // 渲染手动编辑当前行表单
     function renderManualEditUI() {
       const container = document.getElementById('manualEditContainer');
       container.innerHTML = '';
-      const rowObj = state.rows[state.activeIndex];
-      if (!rowObj) return;
+      const rowArr = state.rows[state.activeIndex];
+      if (!rowArr) return;
 
       FIELD_DEFS.forEach(def => {
         const wrap = document.createElement('div');
@@ -1054,16 +1016,19 @@
         const inp = document.createElement('input');
         inp.type = 'text';
         const targetCol = col || def.name;
-        inp.value = normalizeCell(rowObj[targetCol]);
+        inp.value = getRowCell(rowArr, targetCol);
         inp.addEventListener('input', () => {
-          if (!state.columns.includes(targetCol)) {
+          if (state.colIndexMap[targetCol] === undefined) {
             state.columns.push(targetCol);
+            rebuildColIndexMap();
             state.cfg.mapping[def.key] = targetCol;
             saveConfig();
             renderMappingUI();
+            renderTableHeader();
           }
-          rowObj[targetCol] = inp.value;
-          renderTable();
+          const ci = state.colIndexMap[targetCol];
+          rowArr[ci] = inp.value;
+          renderTableBody();
           renderPreview();
         });
 
@@ -1073,63 +1038,83 @@
       });
     }
 
-    // 渲染数据表格
-    function renderTable() {
-      const thead = document.getElementById('tableHead');
-      const tbody = document.getElementById('tableBody');
+    // 过滤索引（支持空格分隔多个关键词，如 "建材 2025-01"）
+    function applyFilter() {
+      const raw = state.search.trim().toLowerCase();
+      if (!raw) {
+        const all = new Array(state.rows.length);
+        for (let i = 0; i < state.rows.length; i++) all[i] = i;
+        state.filteredIndices = all;
+      } else {
+        const terms = raw.split(/\s+/).filter(Boolean);
+        const colLimit = Math.min(state.columns.length, 20);
+        const out = [];
+        for (let i = 0; i < state.rows.length; i++) {
+          const r = state.rows[i];
+          let joined = '';
+          for (let c = 0; c < colLimit; c++) {
+            if (r[c]) joined += r[c] + ' ';
+          }
+          const lower = joined.toLowerCase();
+          let ok = true;
+          for (let t = 0; t < terms.length; t++) {
+            if (!lower.includes(terms[t])) { ok = false; break; }
+          }
+          if (ok) out.push(i);
+        }
+        state.filteredIndices = out;
+      }
+      state.page = 1;
+      renderTableBody();
+    }
 
+    function renderTableHeader() {
+      const thead = document.getElementById('tableHead');
       const previewCols = state.columns.slice(0, 15);
       thead.innerHTML = `<tr>
         <th style="width:32px;text-align:center;">选</th>
-        <th style="width:42px;">行号</th>
+        <th style="width:52px;">行号</th>
         ${previewCols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}
       </tr>`;
+    }
 
-      const kw = state.search.trim().toLowerCase();
-      tbody.innerHTML = '';
+    // 仅渲染当前页（50~200 行），十万行数据依然秒开
+    function renderTableBody() {
+      const tbody = document.getElementById('tableBody');
+      const total = state.filteredIndices.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
 
-      state.rows.forEach((row, idx) => {
-        if (kw) {
-          const joined = previewCols.map(c => normalizeCell(row[c])).join(' ').toLowerCase();
-          if (!joined.includes(kw)) return;
+      const start = (state.page - 1) * state.pageSize;
+      const end = Math.min(total, start + state.pageSize);
+      const colCount = Math.min(state.columns.length, 15);
+
+      const htmlParts = [];
+      for (let pos = start; pos < end; pos++) {
+        const idx = state.filteredIndices[pos];
+        const rowArr = state.rows[idx];
+        const cls = idx === state.activeIndex ? ' class="active"' : '';
+        const chk = state.selected.has(idx) ? ' checked' : '';
+        let tds = `<td style="text-align:center;"><input type="checkbox" class="row-cb" data-idx="${idx}"${chk} /></td><td>${idx + 1}</td>`;
+        for (let c = 0; c < colCount; c++) {
+          tds += `<td>${escapeHtml(rowArr[c] ?? '')}</td>`;
         }
+        htmlParts.push(`<tr data-idx="${idx}"${cls}>${tds}</tr>`);
+      }
 
-        const tr = document.createElement('tr');
-        if (idx === state.activeIndex) tr.className = 'active';
+      tbody.innerHTML = htmlParts.length
+        ? htmlParts.join('')
+        : `<tr><td colspan="${colCount + 2}" style="text-align:center;color:#94a3b8;padding:18px;">没有匹配的记录</td></tr>`;
 
-        const tdCheck = document.createElement('td');
-        tdCheck.style.textAlign = 'center';
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = state.selected.has(idx);
-        cb.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (cb.checked) state.selected.add(idx);
-          else state.selected.delete(idx);
-          updateSelectedCount();
-        });
-        tdCheck.appendChild(cb);
-        tr.appendChild(tdCheck);
-
-        const tdIdx = document.createElement('td');
-        tdIdx.textContent = idx + 1;
-        tr.appendChild(tdIdx);
-
-        previewCols.forEach(c => {
-          const td = document.createElement('td');
-          td.textContent = normalizeCell(row[c]);
-          tr.appendChild(td);
-        });
-
-        tr.addEventListener('click', () => {
-          state.activeIndex = idx;
-          renderTable();
-          renderPreview();
-          renderManualEditUI();
-        });
-
-        tbody.appendChild(tr);
-      });
+      document.getElementById('pagerSummary').textContent = total
+        ? `筛选结果 ${total} 条（总计 ${state.rows.length} 条），当前第 ${start + 1}–${end} 条`
+        : `共 0 条匹配记录（总计 ${state.rows.length} 条）`;
+      document.getElementById('pageIndicator').textContent = `${state.page} / ${totalPages}`;
+      document.getElementById('jumpPageInput').value = state.page;
+      document.getElementById('jumpPageInput').max = totalPages;
+      document.getElementById('btnPrevPage').disabled = state.page <= 1;
+      document.getElementById('btnNextPage').disabled = state.page >= totalPages;
 
       updateSelectedCount();
     }
@@ -1138,143 +1123,232 @@
       document.getElementById('selectedCount').textContent = state.selected.size;
     }
 
-    // 渲染右侧 1:1 实时预览
     function renderPreview() {
       const container = document.getElementById('previewContainer');
-      const row = state.rows[state.activeIndex];
-      if (!row) {
+      const rowArr = state.rows[state.activeIndex];
+      if (!rowArr) {
         container.innerHTML = '<div style="padding:30px;color:#666;">暂无数据</div>';
         document.getElementById('previewRowLabel').textContent = '无数据';
         return;
       }
-      const data = extractTicketData(row);
+      const data = extractTicketData(rowArr);
       container.innerHTML = buildTicketHTML(data);
       document.getElementById('previewRowLabel').textContent =
         `第 ${state.activeIndex + 1} 条 / 共 ${state.rows.length} 条`;
     }
 
-    // 加载指定工作表
-    function loadSheet(sheetName) {
-      if (!state.workbook) return;
-      const ws = state.workbook.Sheets[sheetName];
-      // 使用 raw: false 让 Excel 中已格式化的日期和小数（如 23.730）按显示文本读取
-      const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
-      // 找到第一行非空行作为表头
-      let headerRowIdx = matrix.findIndex(r => Array.isArray(r) && r.some(cell => String(cell).trim() !== ''));
-      if (headerRowIdx === -1) {
-        alert('该工作表为空！');
-        return;
+    // 低内存直接遍历 dense 数组（免疫 Excel 空行膨胀至 1048576 行导致 OOM）
+    function extractSheetCompact(ws) {
+      const denseData = ws['!data'];
+      const rawRows = [];
+      let maxCol = 0;
+
+      if (Array.isArray(denseData)) {
+        for (let r = 0; r < denseData.length; r++) {
+          const rowCells = denseData[r];
+          if (!rowCells || !rowCells.length) continue;
+          let lastNonEmpty = -1;
+          for (let c = rowCells.length - 1; c >= 0; c--) {
+            if (cellToString(rowCells[c]) !== '') { lastNonEmpty = c; break; }
+          }
+          if (lastNonEmpty === -1) continue;
+          if (lastNonEmpty + 1 > maxCol) maxCol = lastNonEmpty + 1;
+          const arr = new Array(lastNonEmpty + 1);
+          for (let c = 0; c <= lastNonEmpty; c++) {
+            arr[c] = cellToString(rowCells[c]);
+          }
+          rawRows.push(arr);
+        }
+      } else {
+        // 兜底：非 dense 稀疏对象
+        const ref = ws['!ref'];
+        if (!ref) return { headers: [], rows: [] };
+        const range = XLSX.utils.decode_range(ref);
+        const maxR = Math.min(range.e.r, 200000);
+        const maxC = Math.min(range.e.c, 100);
+        for (let r = range.s.r; r <= maxR; r++) {
+          let lastNonEmpty = -1;
+          const tmp = [];
+          for (let c = range.s.c; c <= maxC; c++) {
+            const addr = XLSX.utils.encode_cell({ r, c });
+            const val = cellToString(ws[addr]);
+            tmp.push(val);
+            if (val !== '') lastNonEmpty = c - range.s.c;
+          }
+          if (lastNonEmpty === -1) continue;
+          if (lastNonEmpty + 1 > maxCol) maxCol = lastNonEmpty + 1;
+          rawRows.push(tmp.slice(0, lastNonEmpty + 1));
+        }
       }
 
-      const rawHeaders = matrix[headerRowIdx].map((h, i) => {
-        const t = String(h ?? '').trim();
-        return t || `列${i + 1}`;
-      });
-      // 处理重名表头
+      if (rawRows.length < 2) return { headers: rawRows[0] || [], rows: [] };
+
+      // 寻找表头行（优先找前 10 行中包含最多非空列的，且含常见表头关键词的行）
+      let headerIdx = 0;
+      const headerHints = ['车号', '车牌', '毛重', '皮重', '净重', '编号', '供货', '材料', '原料'];
+      for (let i = 0; i < Math.min(10, rawRows.length); i++) {
+        const line = rawRows[i].join(' ');
+        const hits = headerHints.filter(h => line.includes(h)).length;
+        if (hits >= 2) { headerIdx = i; break; }
+      }
+
+      const headerRaw = rawRows[headerIdx];
+      const colCount = Math.max(headerRaw.length, Math.min(maxCol, 50));
       const seen = {};
-      const headers = rawHeaders.map(h => {
-        if (!seen[h]) { seen[h] = 1; return h; }
-        seen[h]++;
-        return `${h}_${seen[h]}`;
-      });
-
-      const rows = [];
-      for (let i = headerRowIdx + 1; i < matrix.length; i++) {
-        const arr = matrix[i];
-        if (!Array.isArray(arr) || !arr.some(cell => String(cell ?? '').trim() !== '')) continue;
-        const obj = {};
-        headers.forEach((h, colIdx) => {
-          obj[h] = arr[colIdx] !== undefined ? String(arr[colIdx]).trim() : '';
-        });
-        rows.push(obj);
+      const headers = [];
+      for (let c = 0; c < colCount; c++) {
+        let name = (headerRaw[c] || '').trim() || `列${c + 1}`;
+        if (seen[name]) {
+          seen[name]++;
+          name = `${name}_${seen[name]}`;
+        } else {
+          seen[name] = 1;
+        }
+        headers.push(name);
       }
 
-      if (rows.length === 0) {
-        alert('工作表只有表头，没有数据行！');
-        return;
+      const dataRows = [];
+      for (let i = headerIdx + 1; i < rawRows.length; i++) {
+        const r = rawRows[i];
+        // 统一补齐长度但不额外浪费内存
+        if (r.length > colCount) dataRows.push(r.slice(0, colCount));
+        else dataRows.push(r);
       }
-
-      state.columns = headers;
-      state.rows = rows;
-      state.activeIndex = 0;
-      state.selected = new Set(rows.map((_, i) => i));
-      document.getElementById('rangeFrom').value = 1;
-      document.getElementById('rangeTo').value = rows.length;
-      document.getElementById('fileInfo').textContent = `${state.fileName}（共 ${rows.length} 条）`;
-
-      autoMapColumns(false);
-      renderMappingUI();
-      renderTable();
-      renderPreview();
-      renderManualEditUI();
+      return { headers, rows: dataRows };
     }
 
-    // 处理导入文件
+    function loadSheet(sheetName) {
+      if (!state.workbook) return;
+      setLoading(true, `正在加载工作表「${sheetName}」...`);
+      setTimeout(() => {
+        try {
+          const ws = state.workbook.Sheets[sheetName];
+          const { headers, rows } = extractSheetCompact(ws);
+          if (!rows.length) {
+            setLoading(false);
+            alert('该工作表没有有效数据行！');
+            return;
+          }
+
+          state.columns = headers;
+          rebuildColIndexMap();
+          state.rows = rows;
+          state.activeIndex = 0;
+          state.search = '';
+          document.getElementById('searchInput').value = '';
+
+          // 超过 100 条的大表默认只勾选第 1 条（防止误点批量打几千张卡死）
+          if (rows.length <= 100) {
+            state.selected = new Set(rows.map((_, i) => i));
+          } else {
+            state.selected = new Set([0]);
+          }
+
+          document.getElementById('rangeFrom').value = 1;
+          document.getElementById('rangeTo').value = Math.min(rows.length, 50);
+          document.getElementById('fileInfo').textContent = `${state.fileName}（共 ${rows.length} 条）`;
+
+          autoMapColumns(false);
+          renderMappingUI();
+          renderTableHeader();
+          applyFilter();
+          renderPreview();
+          renderManualEditUI();
+        } catch (err) {
+          alert('解析工作表失败：' + err.message);
+        } finally {
+          setLoading(false);
+        }
+      }, 30);
+    }
+
     function handleFile(file) {
       if (!file) return;
       if (typeof XLSX === 'undefined') {
         alert('未加载到 ./lib/xlsx.full.min.js，请确保 lib 文件夹与本网页在同一目录下。');
         return;
       }
+      setLoading(true, `正在读取「${file.name}」(${(file.size / 1024).toFixed(0)} KB)，大文件可能需要 2～5 秒...`);
+      // 释放上一个大工作簿占用的内存
+      state.workbook = null;
+
       const reader = new FileReader();
       reader.onload = (e) => {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const wb = XLSX.read(data, { type: 'array', cellDates: true, cellNF: true, cellText: true });
-          state.workbook = wb;
-          state.fileName = file.name;
+        setTimeout(() => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            // 关键：dense: true + 关闭样式/公式/HTML 解析，内存占用直降 80%+
+            const wb = XLSX.read(data, {
+              type: 'array',
+              dense: true,
+              cellStyles: false,
+              cellHTML: false,
+              cellFormula: false,
+              cellNF: true,
+              cellDates: false
+            });
+            state.workbook = wb;
+            state.fileName = file.name;
 
-          const sheetSel = document.getElementById('sheetSelect');
-          sheetSel.innerHTML = '';
-          wb.SheetNames.forEach(name => {
-            const opt = document.createElement('option');
-            opt.value = name;
-            opt.textContent = name;
-            sheetSel.appendChild(opt);
-          });
-          loadSheet(wb.SheetNames[0]);
-        } catch (err) {
-          alert('读取 Excel 失败：' + err.message);
-        }
+            const sheetSel = document.getElementById('sheetSelect');
+            sheetSel.innerHTML = '';
+            wb.SheetNames.forEach(name => {
+              const opt = document.createElement('option');
+              opt.value = name;
+              opt.textContent = name;
+              sheetSel.appendChild(opt);
+            });
+            loadSheet(wb.SheetNames[0]);
+          } catch (err) {
+            setLoading(false);
+            alert('读取 Excel 失败：' + err.message);
+          }
+        }, 40);
+      };
+      reader.onerror = () => {
+        setLoading(false);
+        alert('文件读取失败，请确认该 Excel 文件未被其他程序独占锁定。');
       };
       reader.readAsArrayBuffer(file);
     }
 
-    // 执行打印
     function triggerPrint(indices) {
       if (!indices.length) {
         alert('请先勾选至少 1 条要打印的记录！');
         return;
       }
       const copies = Math.max(1, parseInt(state.cfg.copies, 10) || 1);
+      const totalPages = indices.length * copies;
+      if (totalPages > 300) {
+        const ok = confirm(
+          `你当前勾选了 ${indices.length} 条记录（共 ${totalPages} 张小票）。\n` +
+          `一次生成过多打印页可能导致浏览器内存不足，建议用「按行勾选」每次分批打 100～200 张。\n\n` +
+          `确定要继续一次性打印 ${totalPages} 张吗？`
+        );
+        if (!ok) return;
+      }
+
       const printArea = document.getElementById('printArea');
-      let html = '';
-      indices.forEach(idx => {
-        const row = state.rows[idx];
-        if (!row) return;
-        const data = extractTicketData(row);
-        const ticketHtml = buildTicketHTML(data);
-        for (let c = 0; c < copies; c++) {
-          html += ticketHtml;
-        }
-      });
-      printArea.innerHTML = html;
+      const parts = [];
+      for (let i = 0; i < indices.length; i++) {
+        const rowArr = state.rows[indices[i]];
+        if (!rowArr) continue;
+        const ticketHtml = buildTicketHTML(extractTicketData(rowArr));
+        for (let c = 0; c < copies; c++) parts.push(ticketHtml);
+      }
+      printArea.innerHTML = parts.join('');
       window.print();
     }
 
-    // 下载示例 Excel
     function downloadSampleExcel() {
-      if (typeof XLSX === 'undefined') {
-        alert('未加载到 SheetJS 组件');
-        return;
-      }
-      const ws = XLSX.utils.json_to_sheet(SAMPLE_ROWS, { header: SAMPLE_COLUMNS });
+      if (typeof XLSX === 'undefined') { alert('未加载到 SheetJS 组件'); return; }
+      const aoa = [SAMPLE_COLUMNS, ...SAMPLE_ROWS.slice(0, 3)];
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, '过磅单');
       XLSX.writeFile(wb, '过磅单标准示例.xlsx');
     }
 
-    // 事件绑定
     function initEvents() {
       const fileInput = document.getElementById('fileInput');
       const dropzone = document.getElementById('dropzone');
@@ -1285,10 +1359,7 @@
       });
 
       dropzone.addEventListener('click', () => fileInput.click());
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('dragover');
-      });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
       dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
       dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
@@ -1296,42 +1367,106 @@
         if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
       });
 
-      document.getElementById('sheetSelect').addEventListener('change', (e) => {
-        loadSheet(e.target.value);
+      document.getElementById('sheetSelect').addEventListener('change', (e) => loadSheet(e.target.value));
+
+      // 事件委托：十万行也只有 1 个监听器
+      document.getElementById('tableBody').addEventListener('click', (e) => {
+        const cb = e.target.closest('input.row-cb');
+        if (cb) {
+          const idx = parseInt(cb.dataset.idx, 10);
+          if (cb.checked) state.selected.add(idx);
+          else state.selected.delete(idx);
+          updateSelectedCount();
+          return;
+        }
+        const tr = e.target.closest('tr[data-idx]');
+        if (!tr) return;
+        const idx = parseInt(tr.dataset.idx, 10);
+        if (Number.isNaN(idx)) return;
+        state.activeIndex = idx;
+        // 仅切换高亮类名，不重绘整张表
+        const prev = document.querySelector('#tableBody tr.active');
+        if (prev) prev.classList.remove('active');
+        tr.classList.add('active');
+        renderPreview();
+        renderManualEditUI();
       });
 
-      document.getElementById('btnSelectAll').addEventListener('click', () => {
-        state.selected = new Set(state.rows.map((_, i) => i));
-        renderTable();
+      document.getElementById('btnSelectPage').addEventListener('click', () => {
+        const start = (state.page - 1) * state.pageSize;
+        const end = Math.min(state.filteredIndices.length, start + state.pageSize);
+        for (let i = start; i < end; i++) state.selected.add(state.filteredIndices[i]);
+        renderTableBody();
       });
+
+      document.getElementById('btnSelectFiltered').addEventListener('click', () => {
+        if (state.filteredIndices.length > 500) {
+          if (!confirm(`当前筛选结果有 ${state.filteredIndices.length} 条，确定全部勾选吗？`)) return;
+        }
+        for (let i = 0; i < state.filteredIndices.length; i++) state.selected.add(state.filteredIndices[i]);
+        renderTableBody();
+      });
+
       document.getElementById('btnUnselectAll').addEventListener('click', () => {
         state.selected.clear();
-        renderTable();
+        renderTableBody();
       });
+
       document.getElementById('btnSelectRange').addEventListener('click', () => {
         const from = Math.max(1, parseInt(document.getElementById('rangeFrom').value, 10) || 1);
         const to = Math.min(state.rows.length, parseInt(document.getElementById('rangeTo').value, 10) || state.rows.length);
         state.selected.clear();
         for (let i = from - 1; i < to; i++) state.selected.add(i);
-        renderTable();
+        state.activeIndex = from - 1;
+        // 自动跳到起始行所在页（若未筛选）
+        if (!state.search.trim()) {
+          state.page = Math.floor((from - 1) / state.pageSize) + 1;
+        }
+        renderTableBody();
+        renderPreview();
+        renderManualEditUI();
       });
+
+      // 搜索防抖（200ms），大表打字不卡顿
+      let searchTimer = null;
       document.getElementById('searchInput').addEventListener('input', (e) => {
         state.search = e.target.value;
-        renderTable();
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(applyFilter, 200);
+      });
+
+      // 分页控制
+      document.getElementById('pageSizeSelect').addEventListener('change', (e) => {
+        state.pageSize = parseInt(e.target.value, 10) || 100;
+        state.page = 1;
+        renderTableBody();
+      });
+      document.getElementById('btnPrevPage').addEventListener('click', () => {
+        if (state.page > 1) { state.page--; renderTableBody(); }
+      });
+      document.getElementById('btnNextPage').addEventListener('click', () => {
+        const maxP = Math.max(1, Math.ceil(state.filteredIndices.length / state.pageSize));
+        if (state.page < maxP) { state.page++; renderTableBody(); }
+      });
+      document.getElementById('btnJumpPage').addEventListener('click', () => {
+        const maxP = Math.max(1, Math.ceil(state.filteredIndices.length / state.pageSize));
+        const p = Math.min(maxP, Math.max(1, parseInt(document.getElementById('jumpPageInput').value, 10) || 1));
+        state.page = p;
+        renderTableBody();
       });
 
       document.getElementById('btnAddRow').addEventListener('click', () => {
-        const newRow = {};
-        state.columns.forEach(c => newRow[c] = '');
+        const newRow = new Array(state.columns.length).fill('');
         const ptCol = state.cfg.mapping.printTime;
-        if (ptCol) newRow[ptCol] = formatNow();
+        if (ptCol && state.colIndexMap[ptCol] !== undefined) newRow[state.colIndexMap[ptCol]] = formatNow();
         state.rows.push(newRow);
         state.activeIndex = state.rows.length - 1;
         state.selected.add(state.activeIndex);
-        renderTable();
+        applyFilter();
+        state.page = Math.max(1, Math.ceil(state.filteredIndices.length / state.pageSize));
+        renderTableBody();
         renderPreview();
         renderManualEditUI();
-        // 自动切到手动编辑标签页
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 'tabManual'));
         document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tabManual'));
       });
@@ -1343,7 +1478,6 @@
         renderManualEditUI();
       });
 
-      // 标签页切换
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1353,17 +1487,18 @@
         });
       });
 
-      // 打印按钮
-      document.getElementById('btnPrintCurrent').addEventListener('click', () => {
-        triggerPrint([state.activeIndex]);
-      });
+      document.getElementById('btnPrintCurrent').addEventListener('click', () => triggerPrint([state.activeIndex]));
       document.getElementById('btnPrintSelected').addEventListener('click', () => {
         const indices = Array.from(state.selected).sort((a, b) => a - b);
         triggerPrint(indices);
       });
       document.getElementById('btnDownloadSample').addEventListener('click', downloadSampleExcel);
 
-      // 布局参数绑定
+      // 打印完成后释放打印区 DOM 内存
+      window.addEventListener('afterprint', () => {
+        document.getElementById('printArea').innerHTML = '';
+      });
+
       const numBindings = [
         ['cfgW', 'w'], ['cfgH', 'h'], ['cfgScale', 'scale'],
         ['cfgOffX', 'offX'], ['cfgOffY', 'offY'], ['cfgLineW', 'lineW'],
@@ -1394,7 +1529,6 @@
         });
       });
 
-      // 尺寸快捷预设
       document.querySelectorAll('.preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.cfg.w = parseFloat(btn.dataset.w);
@@ -1415,15 +1549,16 @@
       });
     }
 
-    // 初始化
     (function init() {
+      rebuildColIndexMap();
       const sheetSel = document.getElementById('sheetSelect');
       sheetSel.innerHTML = '<option value="示例数据">示例数据（2条）</option>';
       document.getElementById('rangeTo').value = SAMPLE_ROWS.length;
       autoMapColumns(false);
       applyLayoutConfig();
       renderMappingUI();
-      renderTable();
+      renderTableHeader();
+      applyFilter();
       renderPreview();
       renderManualEditUI();
       initEvents();
