@@ -1,0 +1,2 @@
+@echo off
+powershell -NoProfile -Command "$f = Get-ChildItem -LiteralPath '%~dp0' -Filter '*.html' | Select-Object -First 1 -ExpandProperty FullName; $u = [System.Uri]::new($f).AbsoluteUri; if (Test-Path 'C:\Program Files\Google\Chrome\Application\chrome.exe') { Start-Process 'C:\Program Files\Google\Chrome\Application\chrome.exe' -ArgumentList $u } elseif (Test-Path 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe') { Start-Process 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' -ArgumentList $u } else { Start-Process $f }"
